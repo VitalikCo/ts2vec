@@ -4,3 +4,6 @@ __pycache__
 training/*
 scripts/_nohup
 .rsync-filter
+.ts2vec-env
+datasets/*
+!datasets/*.py

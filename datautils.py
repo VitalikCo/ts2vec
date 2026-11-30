@@ -196,3 +196,37 @@ def gen_ano_train_data(all_train_data):
         pretrain_data.append(train_data)
     pretrain_data = np.expand_dims(np.stack(pretrain_data), 2)
     return pretrain_data
+
+
+def load_npy_classification(dataset):
+    data_dir = os.path.join('datasets', dataset + '_npy')
+
+    train_X = np.load(
+        os.path.join(data_dir, 'X_train.npy')
+    ).astype(np.float32)
+
+    train_y = np.load(
+        os.path.join(data_dir, 'y_train.npy')
+    ).astype(np.int64).reshape(-1)
+
+    test_X = np.load(
+        os.path.join(data_dir, 'X_test.npy')
+    ).astype(np.float32)
+
+    test_y = np.load(
+        os.path.join(data_dir, 'y_test.npy')
+    ).astype(np.int64).reshape(-1)
+
+    # Проверка форматов данных
+    assert train_X.ndim == 3
+    assert test_X.ndim == 3
+
+    assert len(train_X) == len(train_y)
+    assert len(test_X) == len(test_y)
+
+    assert train_X.shape[-1] == test_X.shape[-1]
+
+    # Проверяем, что в тестовой выборке нет неизвестных классов
+    assert set(np.unique(test_y)).issubset(set(np.unique(train_y)))
+
+    return train_X, train_y, test_X, test_y

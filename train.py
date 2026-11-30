@@ -43,7 +43,9 @@ if __name__ == '__main__':
     print("Dataset:", args.dataset)
     print("Arguments:", str(args))
     
-    device = init_dl_program(args.gpu, seed=args.seed, max_threads=args.max_threads)
+    #device = init_dl_program(args.gpu, seed=args.seed, max_threads=args.max_threads)
+    device_name = 'cpu' if args.gpu == -1 else args.gpu
+    device = init_dl_program(device_name, seed=args.seed, max_threads=args.max_threads)
     
     print('Loading data... ', end='')
     if args.loader == 'UCR':
@@ -53,6 +55,10 @@ if __name__ == '__main__':
     elif args.loader == 'UEA':
         task_type = 'classification'
         train_data, train_labels, test_data, test_labels = datautils.load_UEA(args.dataset)
+
+    elif args.loader == 'npy':
+        task_type = 'classification'
+        train_data, train_labels, test_data, test_labels = datautils.load_npy_classification(args.dataset)
         
     elif args.loader == 'forecast_csv':
         task_type = 'forecasting'
