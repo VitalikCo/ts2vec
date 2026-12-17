@@ -6,7 +6,7 @@ This repository contains the official implementation for the paper [TS2Vec: Towa
 
 The recommended requirements for TS2Vec are specified as follows:
 * Python 3.8
-* torch==1.8.1
+* torch==2.4.1
 * scipy==1.6.1
 * numpy==1.19.2
 * pandas==1.0.1
