@@ -22,7 +22,8 @@ class TS2Vec:
         max_train_length=None,
         temporal_unit=0,
         after_iter_callback=None,
-        after_epoch_callback=None
+        after_epoch_callback=None,
+        device_ids=None
     ):
         ''' Initialize a TS2Vec model.
         
@@ -41,13 +42,22 @@ class TS2Vec:
         '''
         
         super().__init__()
-        self.device = device
+        self.device = torch.device(device)
         self.lr = lr
         self.batch_size = batch_size
         self.max_train_length = max_train_length
         self.temporal_unit = temporal_unit
         
-        self._net = TSEncoder(input_dims=input_dims, output_dims=output_dims, hidden_dims=hidden_dims, depth=depth).to(self.device)
+        base_net = TSEncoder(input_dims=input_dims, output_dims=output_dims, hidden_dims=hidden_dims, depth=depth).to(self.device)
+        # При нескольких GPU используем DataParallel
+        if device_ids is not None and len(device_ids) > 1:
+            self._net = torch.nn.DataParallel(
+                base_net,
+                device_ids=device_ids,
+                output_device=device_ids[0]
+            )
+        else:
+            self._net = base_net
         self.net = torch.optim.swa_utils.AveragedModel(self._net)
         self.net.update_parameters(self._net)
         

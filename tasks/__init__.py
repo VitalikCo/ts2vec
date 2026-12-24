@@ -1,3 +1,6 @@
-from .classification import eval_classification
+from .classification import (
+    eval_classification,
+    plot_classification_results,
+)
 from .forecasting import eval_forecasting
 from .anomaly_detection import eval_anomaly_detection, eval_anomaly_detection_coldstart
