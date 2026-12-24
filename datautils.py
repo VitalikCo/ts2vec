@@ -203,19 +203,19 @@ def load_npy_classification(dataset):
 
     train_X = np.load(
         os.path.join(data_dir, 'X_train.npy')
-    ).astype(np.float32)
+    ).astype(np.float32, copy=False)
 
     train_y = np.load(
         os.path.join(data_dir, 'y_train.npy')
-    ).astype(np.int64).reshape(-1)
+    ).astype(np.int64, copy=False).reshape(-1)
 
     test_X = np.load(
         os.path.join(data_dir, 'X_test.npy')
-    ).astype(np.float32)
+    ).astype(np.float32, copy=False)
 
     test_y = np.load(
         os.path.join(data_dir, 'y_test.npy')
-    ).astype(np.int64).reshape(-1)
+    ).astype(np.int64, copy=False).reshape(-1)
 
     # Проверка форматов данных
     assert train_X.ndim == 3
