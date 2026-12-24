@@ -1,0 +1,1 @@
+/home/user-34/vkr/ts2vec/.ts2vec-env/bin/python3 train.py MAFAULDA MAFAULDA_results --loader npy --batch-size 3 --repr-dims 320 --max-train-length 250000 --temporal-unit 8 --max-threads 8 --epochs 10 --seed 42 --gpu 2 --eval
