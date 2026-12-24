@@ -13,6 +13,7 @@ The recommended requirements for TS2Vec are specified as follows:
 * scikit_learn==0.24.2
 * statsmodels==0.12.2
 * Bottleneck==1.3.2
+* matplotlib==3.5.3
 
 The dependencies can be installed by:
 ```bash
