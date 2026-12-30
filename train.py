@@ -43,6 +43,7 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, default=None, help='The random seed')
     parser.add_argument('--max-threads', type=int, default=None, help='The maximum allowed number of threads used by this process')
     parser.add_argument('--eval', action="store_true", help='Whether to perform evaluation after training')
+    parser.add_argument('--eval-protocol',type=str, default='svm', choices=['svm', 'linear', 'knn', 'rf'], help='Classification evaluation protocol (classifier)')
     parser.add_argument('--irregular', type=float, default=0, help='The ratio of missing observations (defaults to 0)')
     args = parser.parse_args()
     
@@ -327,7 +328,8 @@ if __name__ == '__main__':
                 train_labels,
                 test_data,
                 test_labels,
-                eval_protocol='svm',
+                output_dir=run_dir,
+                eval_protocol=args.eval_protocol,
                 class_names=class_names,
             )
         

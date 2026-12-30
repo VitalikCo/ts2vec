@@ -12,8 +12,15 @@ from sklearn.metrics import (
     ConfusionMatrixDisplay,
 )
 from sklearn.metrics import auc
+import time
+import datetime
+import json
+import joblib
+from pathlib import Path
 
-def eval_classification(model, train_data, train_labels, test_data, test_labels, eval_protocol='linear', class_names=None,):
+def eval_classification(
+        model, train_data, train_labels, test_data, test_labels, output_dir, eval_protocol='linear', class_names=None,
+        ):
     """
     Evaluate TS2Vec representations using a classification protocol.
 
@@ -21,6 +28,9 @@ def eval_classification(model, train_data, train_labels, test_data, test_labels,
         y_score: classifier scores for test samples
         eval_res: dictionary with classification metrics
     """
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
     assert train_labels.ndim == 1 or train_labels.ndim == 2
     train_repr = model.encode(train_data, encoding_window='full_series' if train_labels.ndim == 1 else None)
     test_repr = model.encode(test_data, encoding_window='full_series' if train_labels.ndim == 1 else None)
@@ -31,6 +41,8 @@ def eval_classification(model, train_data, train_labels, test_data, test_labels,
         fit_clf = eval_protocols.fit_svm
     elif eval_protocol == 'knn':
         fit_clf = eval_protocols.fit_knn
+    elif eval_protocol == 'rf':
+        fit_clf = eval_protocols.fit_rf
     else:
         assert False, 'unknown evaluation protocol'
 
@@ -43,11 +55,36 @@ def eval_classification(model, train_data, train_labels, test_data, test_labels,
         test_repr = merge_dim01(test_repr)
         test_labels = merge_dim01(test_labels)
 
+    classifier_training_start = time.perf_counter()
     clf = fit_clf(train_repr, train_labels)
+    classifier_training_seconds = time.perf_counter() - classifier_training_start
+    classifier_training_time = datetime.timedelta(seconds=classifier_training_seconds)
+    
+    with open(
+        output_dir / 'classifier_training_time.txt',
+        'w',
+        encoding='utf-8'
+    ) as f:
+        f.write(f"Classifier training time: {classifier_training_time}\n")
+    
+    print(f"Classifier training time: {classifier_training_time}")
+    
+    joblib.dump(clf, output_dir / "classifier.joblib")
+    
+    classifier_config = {
+        "classifier": type(clf).__name__,
+        "parameters": clf.get_params()
+    }
+    with open(
+        output_dir / 'classifier_config.json',
+        "w",
+        encoding="utf-8"
+    ) as f:
+        json.dump(classifier_config, f, ensure_ascii=False, indent=4)
 
     y_pred = clf.predict(test_repr)
 
-    if eval_protocol == 'linear':
+    if hasattr(clf, 'predict_proba'):
         y_score = clf.predict_proba(test_repr)
     else:
         y_score = clf.decision_function(test_repr)
@@ -66,6 +103,14 @@ def eval_classification(model, train_data, train_labels, test_data, test_labels,
             f"Number of score columns ({y_score.shape[1]}) "
             f"does not match number of classes ({len(classes)})"
         )
+
+    np.savez_compressed(
+        output_dir / "predictions.npz",
+        y_true=test_labels,
+        y_pred=y_pred,
+        y_score=y_score,
+        classes=classes,
+    )
 
     # Target class names
     if class_names is None:

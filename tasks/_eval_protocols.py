@@ -3,6 +3,7 @@ from sklearn.linear_model import Ridge
 from sklearn.svm import SVC
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import GridSearchCV, train_test_split
@@ -107,3 +108,12 @@ def fit_ridge(train_features, train_y, valid_features, valid_y, MAX_SAMPLES=1000
     lr = Ridge(alpha=best_alpha)
     lr.fit(train_features, train_y)
     return lr
+
+def fit_rf(features, y):
+    clf = RandomForestClassifier(
+        n_estimators=200,
+        n_jobs=-1,
+        random_state=0,
+    )
+    clf.fit(features, y)
+    return clf
