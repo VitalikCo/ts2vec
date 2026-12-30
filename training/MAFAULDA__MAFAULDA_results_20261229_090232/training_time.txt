@@ -1,0 +1,2 @@
+Training time: 0:41:27.096785
+Seconds: 2487.0968
