@@ -1,0 +1,66 @@
+{
+    "acc": 0.912718204488778,
+    "auprc": 0.930514244388473,
+    "roc_auc_ovr_macro": 0.9915454373391044,
+    "roc_auc_ovr_weighted": 0.992942241898143,
+    "roc_auc_ovr_micro": 0.9932270321701979,
+    "roc_auc_per_class": {
+        "Normal": 0.9964194373401535,
+        "Horizontal misalignment": 0.9725069252077563,
+        "Vertical misalignment": 0.9916586306653808,
+        "Imbalance": 0.9980356207438449,
+        "Underhang bearing fault": 0.9934022499239891,
+        "Overhang bearing fault": 0.9972497601535019
+    },
+    "classification_report": {
+        "Normal": {
+            "precision": 0.7142857142857143,
+            "recall": 0.5,
+            "f1-score": 0.588235294117647,
+            "support": 10
+        },
+        "Horizontal misalignment": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 40
+        },
+        "Vertical misalignment": {
+            "precision": 0.8194444444444444,
+            "recall": 0.9672131147540983,
+            "f1-score": 0.8872180451127819,
+            "support": 61
+        },
+        "Imbalance": {
+            "precision": 0.9850746268656716,
+            "recall": 0.9565217391304348,
+            "f1-score": 0.9705882352941176,
+            "support": 69
+        },
+        "Underhang bearing fault": {
+            "precision": 0.9716981132075472,
+            "recall": 0.8956521739130435,
+            "f1-score": 0.9321266968325792,
+            "support": 115
+        },
+        "Overhang bearing fault": {
+            "precision": 0.944954128440367,
+            "recall": 0.9716981132075472,
+            "f1-score": 0.958139534883721,
+            "support": 106
+        },
+        "accuracy": 0.912718204488778,
+        "macro avg": {
+            "precision": 0.8642428378739574,
+            "recall": 0.8401808568341873,
+            "f1-score": 0.8477179677068077,
+            "support": 401
+        },
+        "weighted avg": {
+            "precision": 0.9152357559632079,
+            "recall": 0.912718204488778,
+            "f1-score": 0.9120463909271105,
+            "support": 401
+        }
+    }
+}

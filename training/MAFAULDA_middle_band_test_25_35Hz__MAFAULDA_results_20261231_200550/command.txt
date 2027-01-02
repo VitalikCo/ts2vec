@@ -1,0 +1,1 @@
+/home/user-34/vkr/ts2vec/.ts2vec-env/bin/python3 train.py MAFAULDA_middle_band_test_25_35Hz MAFAULDA_results --loader npy --batch-size 3 --repr-dims 320 --max-train-length 250000 --temporal-unit 12 --max-threads 8 --epochs 5 --seed 42 --gpu 2 --eval --eval-protocol rf

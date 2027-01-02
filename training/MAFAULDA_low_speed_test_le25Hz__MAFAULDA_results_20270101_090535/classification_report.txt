@@ -1,0 +1,12 @@
+                         precision    recall  f1-score   support
+
+                 Normal       0.00      0.00      0.00        13
+Horizontal misalignment       0.32      0.46      0.38        54
+  Vertical misalignment       0.57      0.75      0.65        79
+              Imbalance       0.76      0.45      0.57        87
+Underhang bearing fault       0.74      0.72      0.73       144
+ Overhang bearing fault       0.67      0.69      0.68       147
+
+               accuracy                           0.62       524
+              macro avg       0.51      0.51      0.50       524
+           weighted avg       0.64      0.62      0.62       524

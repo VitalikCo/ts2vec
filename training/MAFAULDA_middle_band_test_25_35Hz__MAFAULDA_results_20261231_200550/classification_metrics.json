@@ -1,0 +1,66 @@
+{
+    "acc": 0.7902439024390244,
+    "auprc": 0.8613156303153731,
+    "roc_auc_ovr_macro": 0.9708743836921424,
+    "roc_auc_ovr_weighted": 0.9766530656380009,
+    "roc_auc_ovr_micro": 0.9728042831647828,
+    "roc_auc_per_class": {
+        "Normal": 0.9728749999999999,
+        "Horizontal misalignment": 0.9302586769074705,
+        "Vertical misalignment": 0.977956444058139,
+        "Imbalance": 0.9764120872115262,
+        "Underhang bearing fault": 0.9815126538193639,
+        "Overhang bearing fault": 0.9862314401563549
+    },
+    "classification_report": {
+        "Normal": {
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1-score": 0.33333333333333337,
+            "support": 10
+        },
+        "Horizontal misalignment": {
+            "precision": 0.5490196078431373,
+            "recall": 0.7567567567567568,
+            "f1-score": 0.6363636363636364,
+            "support": 37
+        },
+        "Vertical misalignment": {
+            "precision": 0.5729166666666666,
+            "recall": 0.9322033898305084,
+            "f1-score": 0.7096774193548386,
+            "support": 59
+        },
+        "Imbalance": {
+            "precision": 0.8918918918918919,
+            "recall": 0.4782608695652174,
+            "f1-score": 0.6226415094339622,
+            "support": 69
+        },
+        "Underhang bearing fault": {
+            "precision": 0.9122807017543859,
+            "recall": 0.8813559322033898,
+            "f1-score": 0.8965517241379309,
+            "support": 118
+        },
+        "Overhang bearing fault": {
+            "precision": 0.9272727272727272,
+            "recall": 0.8717948717948718,
+            "f1-score": 0.8986784140969163,
+            "support": 117
+        },
+        "accuracy": 0.7902439024390244,
+        "macro avg": {
+            "precision": 0.8088969325714682,
+            "recall": 0.6867286366917907,
+            "f1-score": 0.6828743394534363,
+            "support": 410
+        },
+        "weighted avg": {
+            "precision": 0.8336497103951135,
+            "recall": 0.7902439024390244,
+            "f1-score": 0.7869524333397118,
+            "support": 410
+        }
+    }
+}
