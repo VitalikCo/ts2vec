@@ -311,7 +311,7 @@ if __name__ == '__main__':
             # Названия классов
             class_names = None
     
-            if args.dataset == 'MAFAULDA':
+            if args.dataset.startswith("MAFAULDA"):
                 class_names = {
                         0: "Normal",
                         1: "Horizontal misalignment",

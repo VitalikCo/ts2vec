@@ -8,3 +8,4 @@ scripts/_nohup
 .ts2vec-env
 datasets/*
 !datasets/*.py
+!datasets/*.md
